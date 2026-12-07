@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from '@/hooks/use-toast';
 import MascotOwl from '@/components/MascotOwl';
-import { Sparkles, Heart, Moon } from 'lucide-react';
+import { Sparkles, Heart, Moon, ArrowLeft } from 'lucide-react';
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -96,7 +96,15 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-gray-100 to-gray-300 dark:from-gray-900 dark:to-gray-700 p-4">
+      {/* Back Arrow */}
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-gray-200 rounded-full p-2 shadow border border-gray-300"
+        aria-label="Go Back"
+      >
+        <ArrowLeft className="w-6 h-6 text-gray-600" />
+      </button>
       {/* Background decorative elements */}
       <div className="absolute inset-0 bedtime-gradient-soft opacity-30"></div>
       <div className="absolute top-20 left-10 w-20 h-20 bg-purple-300/20 rounded-full blur-xl"></div>

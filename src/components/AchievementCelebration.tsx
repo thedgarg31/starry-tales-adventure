@@ -80,6 +80,17 @@ const AchievementCelebration: React.FC<AchievementCelebrationProps> = ({
     }
   };
 
+  const speakAchievement = () => {
+    if ('speechSynthesis' in window) {
+      const utterance = new window.SpeechSynthesisUtterance(
+        `${achievement.title}. ${achievement.description} ${achievement.stars ? 'You earned ' + achievement.stars + ' stars.' : ''} ${achievement.gems ? 'You earned ' + achievement.gems + ' gems.' : ''}`
+      );
+      utterance.rate = 0.9;
+      utterance.pitch = 1.1;
+      window.speechSynthesis.speak(utterance);
+    }
+  };
+
   const getAchievementIcon = () => {
     switch (achievement.type) {
       case 'story_complete':
@@ -180,6 +191,12 @@ const AchievementCelebration: React.FC<AchievementCelebrationProps> = ({
             <p className="text-gray-600 mb-6">
               {achievement.description}
             </p>
+            <Button
+              onClick={speakAchievement}
+              className="w-full mb-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl px-4 py-2"
+            >
+              <Volume2 className="w-4 h-4 mr-2 inline" /> Read Aloud
+            </Button>
 
             {/* Rewards */}
             {(achievement.stars || achievement.gems) && (

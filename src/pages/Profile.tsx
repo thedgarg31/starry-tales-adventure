@@ -75,17 +75,17 @@ const Profile = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-yellow-100 via-pink-50 to-blue-100 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900 p-4">
+      {/* Back Arrow */}
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-pink-100 rounded-full p-2 shadow border border-pink-200"
+        aria-label="Go Back"
+      >
+        <ArrowLeft className="w-6 h-6 text-pink-600" />
+      </button>
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-4 mb-6">
-          <Button
-            onClick={() => navigate('/')}
-            variant="ghost"
-            size="sm"
-            className="rounded-full p-2 hover:bg-white/20"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
           
           <div className="flex items-center gap-3">
             <MascotOwl size={40} />

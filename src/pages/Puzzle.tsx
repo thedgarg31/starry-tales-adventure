@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 
 const PUZZLE_SIZE = 3; // 3x3 grid
 const PIECES = PUZZLE_SIZE * PUZZLE_SIZE;
@@ -16,6 +18,7 @@ function shuffle<T>(array: T[]): T[] {
 }
 
 const Puzzle = () => {
+  const navigate = useNavigate();
   // Each piece is {row, col, index}
   const pieces = Array.from({ length: PIECES }, (_, i) => ({
     row: Math.floor(i / PUZZLE_SIZE),
@@ -49,7 +52,15 @@ const Puzzle = () => {
   const handleDragOver = (e: React.DragEvent) => e.preventDefault();
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-pink-50 dark:from-gray-900 dark:to-pink-900 p-4">
+      {/* Back Arrow */}
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-pink-100 rounded-full p-2 shadow border border-pink-200"
+        aria-label="Go Back"
+      >
+        <ArrowLeft className="w-6 h-6 text-pink-600" />
+      </button>
       <h1 className="text-3xl font-bold text-gradient mb-6">Jigsaw Puzzle</h1>
       <div className="mb-4">
         <span className="font-semibold">Preview:</span>

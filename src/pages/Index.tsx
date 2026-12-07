@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { BookOpen, LogOut, Moon, Sun, Trophy, User, Users, Zap, Star, Sparkles, Heart, Map, Globe, Palette, Puzzle, BookOpenCheck, Mic } from 'lucide-react';
+import { BookOpen, LogOut, Moon, Sun, Trophy, User, Users, Zap, Star, Sparkles, Heart, Map, Globe, Palette, Puzzle, BookOpenCheck, Mic, Video, ArrowLeft } from 'lucide-react';
 import MascotOwl from '@/components/MascotOwl';
 import VoiceAssistant from '@/components/VoiceAssistant';
 import { toast } from '@/hooks/use-toast';
@@ -48,7 +48,15 @@ const Index = () => {
 
   return (
     <div className={`min-h-screen transition-all duration-500 ${isDarkMode ? 'dark' : ''}`}>
-      <div className="min-h-screen p-6 relative overflow-hidden">
+      <div className="min-h-screen p-6 relative">
+        {/* Back Arrow */}
+        <button
+          onClick={() => navigate(-1)}
+          className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-purple-100 rounded-full p-2 shadow border border-purple-200"
+          aria-label="Go Back"
+        >
+          <ArrowLeft className="w-6 h-6 text-purple-600" />
+        </button>
         {/* Background decorative elements */}
         <div className="absolute inset-0 bedtime-gradient-soft opacity-30"></div>
         <div className="absolute top-20 left-10 w-20 h-20 bg-purple-300/20 rounded-full blur-xl"></div>
@@ -57,7 +65,7 @@ const Index = () => {
         
         <div className="max-w-4xl mx-auto relative z-10">
           {/* Header */}
-          <div className="flex justify-between items-center mb-8">
+          <div className="flex justify-between items-center mb-8 flex-wrap gap-2">
             <div className="flex items-center gap-4">
               <div className="relative">
                 <MascotOwl size={60} className="animate-float-gentle" />
@@ -72,8 +80,8 @@ const Index = () => {
                 <p className="text-gray-600 dark:text-gray-300 font-medium">Bedtime Adventures Await</p>
               </div>
             </div>
-            
-            <div className="flex items-center gap-3">
+            {/* Scrollable header buttons on mobile */}
+            <div className="flex items-center gap-3 overflow-x-auto flex-nowrap max-w-full sm:max-w-none py-2">
               <Button
                 onClick={() => setShowVoiceAssistant(!showVoiceAssistant)}
                 variant="outline"
@@ -82,6 +90,15 @@ const Index = () => {
               >
                 <Mic className="w-4 h-4 mr-2" />
                 Reading Buddy
+              </Button>
+              <Button
+                onClick={() => navigate('/ar-vr-experience')}
+                variant="outline"
+                size="sm"
+                className="rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border-white/30 dark:border-gray-700/30 hover:bg-white/80 dark:hover:bg-gray-700/80"
+              >
+                <Video className="w-4 h-4 mr-2" />
+                AR/VR Experience
               </Button>
               <Button
                 onClick={() => setIsDarkMode(!isDarkMode)}
@@ -184,7 +201,7 @@ const Index = () => {
               </div>
 
               {/* New Feature Navigation Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8 overflow-x-auto flex-nowrap" style={{ WebkitOverflowScrolling: 'touch' }}>
                 <Button
                   onClick={() => navigate('/parent-dashboard')}
                   className="btn-bedtime bg-gradient-to-r from-yellow-400 to-orange-400 hover:from-yellow-500 hover:to-orange-500 text-white font-bold text-lg shadow-lg flex flex-col items-center justify-center w-[200px] h-[80px] mx-auto"

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { X, MapPin, BookOpen, Globe, Star } from 'lucide-react';
+import { X, MapPin, BookOpen, Globe, Star, ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const authors = [
   {
@@ -231,13 +232,22 @@ const getPercent = (x, y) => ({
 const MAP_IMAGE = '/map-background.png';
 
 const WorldMap = () => {
+  const navigate = useNavigate();
   const [selectedAuthor, setSelectedAuthor] = useState(null);
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [viewMode, setViewMode] = useState('authors');
   const [hoveredItem, setHoveredItem] = useState(null);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 dark:from-gray-900 dark:to-green-900 p-4">
+      {/* Back Arrow */}
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-green-100 rounded-full p-2 shadow border border-green-200"
+        aria-label="Go Back"
+      >
+        <ArrowLeft className="w-6 h-6 text-green-600" />
+      </button>
       <h1 className="text-3xl font-bold text-gradient mb-6">World of Stories & Knowledge</h1>
       
       {/* View Mode Toggle */}

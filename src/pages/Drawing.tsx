@@ -1,10 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 
 const colors = ['#A855F7', '#EC4899', '#F59E0B', '#3B82F6', '#22D3EE', '#10B981', '#F43F5E', '#000000', '#FFFFFF'];
 
 const Drawing = () => {
+  const navigate = useNavigate();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [drawing, setDrawing] = useState(false);
   const [color, setColor] = useState('#A855F7');
@@ -50,7 +53,15 @@ const Drawing = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-blue-50 dark:from-gray-900 dark:to-blue-900 p-4">
+      {/* Back Arrow */}
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-blue-100 rounded-full p-2 shadow border border-blue-200"
+        aria-label="Go Back"
+      >
+        <ArrowLeft className="w-6 h-6 text-blue-600" />
+      </button>
       <h1 className="text-3xl font-bold text-gradient mb-6">Drawing Board</h1>
       <Card className="story-card w-full max-w-2xl">
         <CardContent className="p-6 flex flex-col items-center">

@@ -1,7 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Trophy, Star, Gem, Calendar, Flame, BookOpen, Target, Award, ShoppingCart, Sparkles, X } from 'lucide-react';
+import { Trophy, Star, Gem, Calendar, Flame, BookOpen, Target, Award, ShoppingCart, Sparkles, X, ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 // Enhanced data structure with real integration
 interface ReadingSession {
@@ -156,6 +157,7 @@ const gemShopItems: GemItem[] = [
 ];
 
 const Progress = () => {
+  const navigate = useNavigate();
   const [readingSessions, setReadingSessions] = useState<ReadingSession[]>([]);
   const [trophies, setTrophies] = useState<Trophy[]>([]);
   const [gems, setGems] = useState(42);
@@ -258,7 +260,15 @@ const Progress = () => {
   const readingDates = readingSessions.map(s => s.date);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-purple-50 dark:from-gray-900 dark:to-gray-800 p-4">
+      {/* Back Arrow */}
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-purple-100 rounded-full p-2 shadow border border-purple-200"
+        aria-label="Go Back"
+      >
+        <ArrowLeft className="w-6 h-6 text-purple-600" />
+      </button>
       <h1 className="text-3xl font-bold text-gradient mb-6">Your Reading Progress</h1>
       
       {/* Stats Overview */}

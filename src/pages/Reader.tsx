@@ -893,8 +893,10 @@ const Reader = () => {
   const [userProgress, setUserProgress] = useState<any>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const speechSynthesis = window.speechSynthesis;
+  const [showARVRVideo, setShowARVRVideo] = useState(false);
 
   const story = storyContent[storyId as string];
+  const arvrVideoPath = `/story-${storyId}-360.mp4`;
 
   useEffect(() => {
     if (!story) {
@@ -1002,16 +1004,29 @@ const Reader = () => {
   };
 
   return (
-    <div className="min-h-screen p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-white dark:bg-gray-900 flex flex-col relative overflow-hidden">
+      {/* Sticky Mobile Header with Back Arrow */}
+      <div className="sticky top-0 left-0 right-0 z-30 bg-white/90 dark:bg-gray-900/90 backdrop-blur flex items-center px-2 py-2 border-b border-purple-100 dark:border-gray-800 md:hidden">
+        <Button
+          onClick={() => navigate(-1)}
+          variant="ghost"
+          size="sm"
+          className="rounded-full p-2 hover:bg-white/20"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </Button>
+        <span className="ml-2 text-lg font-bold text-gray-800 dark:text-gray-200 truncate">
+          {story?.title}
+        </span>
+      </div>
       {/* Background decorative elements */}
-      <div className="absolute inset-0 bedtime-gradient-soft opacity-30"></div>
-      <div className="absolute top-20 left-10 w-20 h-20 bg-purple-300/20 rounded-full blur-xl"></div>
-      <div className="absolute top-40 right-20 w-32 h-32 bg-pink-300/20 rounded-full blur-xl"></div>
-      <div className="absolute bottom-20 left-1/4 w-24 h-24 bg-blue-300/20 rounded-full blur-xl"></div>
-      
-      <div className="max-w-4xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+      <div className="absolute inset-0 bedtime-gradient-soft opacity-30 pointer-events-none"></div>
+      <div className="absolute top-20 left-10 w-20 h-20 bg-purple-300/20 rounded-full blur-xl pointer-events-none"></div>
+      <div className="absolute top-40 right-20 w-32 h-32 bg-pink-300/20 rounded-full blur-xl pointer-events-none"></div>
+      <div className="absolute bottom-20 left-1/4 w-24 h-24 bg-blue-300/20 rounded-full blur-xl pointer-events-none"></div>
+      <div className="w-full max-w-4xl mx-auto relative z-10 flex-1 flex flex-col overflow-y-auto px-0 md:px-4">
+        {/* Header (hidden on mobile, visible on md+) */}
+        <div className="hidden md:flex items-center justify-between mb-8 mt-6">
           <div className="flex items-center gap-4">
             <Button
               onClick={() => navigate('/library')}
@@ -1021,7 +1036,6 @@ const Reader = () => {
             >
               <ArrowLeft className="w-5 h-5" />
             </Button>
-            
             <div>
               <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-200">
                 {story.title}
@@ -1031,7 +1045,6 @@ const Reader = () => {
               </p>
             </div>
           </div>
-          
           <div className="relative">
             <MascotOwl size={40} animate={showCelebration} className="animate-float-gentle" />
             {showCelebration && (
@@ -1041,20 +1054,19 @@ const Reader = () => {
             )}
           </div>
         </div>
-
         {/* Story Content */}
-        <Card className="story-card mb-8">
-          <CardContent className="p-8">
-            <div className="grid md:grid-cols-2 gap-8">
+        <Card className="story-card mb-8 w-full max-w-full md:max-w-4xl mx-auto">
+          <CardContent className="p-4 md:p-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {/* Story Images */}
-              <div className="order-2 md:order-1">
-                <div className="relative">
+              <div className="order-2 md:order-1 flex flex-col items-center">
+                <div className="relative w-full max-w-xs md:max-w-full mx-auto">
                   <img
                     src={currentPageData.images[currentImageIndex]}
                     alt={`Page ${currentPage + 1} - Image ${currentImageIndex + 1}`}
-                    className="w-full h-64 md:h-80 object-cover rounded-3xl shadow-lg"
+                    className="w-full h-56 md:h-80 object-cover rounded-3xl shadow-lg"
+                    style={{ objectPosition: 'center' }}
                   />
-                  
                   {currentPageData.images.length > 1 && (
                     <>
                       <Button
@@ -1064,7 +1076,6 @@ const Reader = () => {
                       >
                         <ArrowLeft className="w-4 h-4" />
                       </Button>
-                      
                       <Button
                         onClick={nextImage}
                         className="absolute right-3 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 backdrop-blur-sm"
@@ -1072,7 +1083,6 @@ const Reader = () => {
                       >
                         <ArrowRight className="w-4 h-4" />
                       </Button>
-                      
                       <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex gap-2">
                         {currentPageData.images.map((_: any, index: number) => (
                           <div
@@ -1087,15 +1097,13 @@ const Reader = () => {
                   )}
                 </div>
               </div>
-              
               {/* Story Text */}
               <div className="order-1 md:order-2 flex flex-col justify-center">
-                <div className="text-lg leading-relaxed text-gray-700 dark:text-gray-300 mb-6 story-text">
+                <div className="text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300 mb-6 story-text break-words">
                   {renderTextWithClickableWords(currentPageData.text)}
                 </div>
-                
                 {/* Audio Controls */}
-                <div className="flex items-center gap-4 mb-6">
+                <div className="flex flex-wrap items-center gap-4 mb-6">
                   <Button
                     onClick={toggleAudio}
                     className="btn-bedtime bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-2xl px-6"
@@ -1105,9 +1113,8 @@ const Reader = () => {
                   </Button>
                   <Volume2 className="w-5 h-5 text-gray-600 dark:text-gray-400" />
                 </div>
-
                 {/* AR/VR Mode Toggle */}
-                <div className="flex items-center gap-4 mb-6">
+                <div className="flex flex-wrap items-center gap-4 mb-6">
                   <Button
                     onClick={() => setIsARVRMode(!isARVRMode)}
                     className={`btn-bedtime rounded-2xl px-6 ${
@@ -1119,7 +1126,13 @@ const Reader = () => {
                     {isARVRMode ? <Eye className="w-4 h-4 mr-2" /> : <EyeOff className="w-4 h-4 mr-2" />}
                     {isARVRMode ? 'AR/VR Mode ON' : 'AR/VR Mode'}
                   </Button>
-                  
+                  {/* AR/VR Video Button */}
+                  <Button
+                    onClick={() => setShowARVRVideo(true)}
+                    className="btn-bedtime bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white rounded-2xl px-6"
+                  >
+                    <span role="img" aria-label="360">🌀</span> 360° Video
+                  </Button>
                   <Button
                     onClick={() => setShowVoiceAssistant(!showVoiceAssistant)}
                     className="btn-bedtime bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white rounded-2xl px-6"
@@ -1128,7 +1141,6 @@ const Reader = () => {
                     Reading Buddy
                   </Button>
                 </div>
-
                 {/* AR/VR Mode Info */}
                 {isARVRMode && (
                   <div className="mb-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl border border-green-200">
@@ -1145,9 +1157,8 @@ const Reader = () => {
             </div>
           </CardContent>
         </Card>
-
         {/* Navigation */}
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center px-2 md:px-0 mb-8 w-full">
           <Button
             onClick={handlePrevPage}
             disabled={currentPage === 0}
@@ -1157,7 +1168,6 @@ const Reader = () => {
             <ArrowLeft className="w-4 h-4 mr-2" />
             Previous
           </Button>
-          
           <div className="flex gap-2">
             {story.pages.map((_: any, index: number) => (
               <div
@@ -1172,7 +1182,6 @@ const Reader = () => {
               />
             ))}
           </div>
-          
           <Button
             onClick={handleNextPage}
             className="btn-bedtime rounded-2xl px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white"
@@ -1188,7 +1197,6 @@ const Reader = () => {
             )}
           </Button>
         </div>
-
         {/* Word Definition Popup */}
         {selectedWord && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
@@ -1216,7 +1224,6 @@ const Reader = () => {
             </Card>
           </div>
         )}
-
         {/* Celebration Overlay */}
         {showCelebration && (
           <div className="fixed inset-0 bg-gradient-to-br from-purple-500/90 to-pink-500/90 flex items-center justify-center z-50">
@@ -1245,7 +1252,6 @@ const Reader = () => {
             </div>
           </div>
         )}
-
         {/* Voice Assistant */}
         <VoiceAssistant
           isActive={showVoiceAssistant}
@@ -1255,7 +1261,6 @@ const Reader = () => {
           userProgress={userProgress}
           onNavigate={navigate}
         />
-
         {/* Achievement Celebration */}
         <AchievementCelebration
           isVisible={showAchievement}
@@ -1268,6 +1273,19 @@ const Reader = () => {
             gems: 2
           }}
         />
+        {/* AR/VR Video Modal */}
+        {showARVRVideo && (
+          <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+            <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-2xl w-full flex flex-col items-center">
+              <h2 className="text-xl font-bold mb-4 text-gradient">360° AR/VR Experience</h2>
+              <video controls autoPlay className="w-full rounded-xl mb-4" style={{ maxHeight: '60vh' }}>
+                <source src={arvrVideoPath} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <Button onClick={() => setShowARVRVideo(false)} className="btn-bedtime bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl px-6 py-2 mt-2">Close</Button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

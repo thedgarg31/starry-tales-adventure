@@ -297,6 +297,13 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({
               </div>
             </div>
           )}
+
+          <Button
+            onClick={() => getMotivationalMessage()}
+            className="w-full mt-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl px-4 py-2"
+          >
+            <Volume2 className="w-4 h-4 mr-2 inline" /> Read Aloud
+          </Button>
         </CardContent>
       </Card>
 

@@ -208,7 +208,15 @@ const Library = () => {
   };
 
   return (
-    <div className="min-h-screen p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-purple-50 dark:from-gray-900 dark:to-gray-800 p-4">
+      {/* Back Arrow */}
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-purple-100 rounded-full p-2 shadow border border-purple-200"
+        aria-label="Go Back"
+      >
+        <ArrowLeft className="w-6 h-6 text-purple-600" />
+      </button>
       {/* Background decorative elements */}
       <div className="absolute inset-0 bedtime-gradient-soft opacity-30"></div>
       <div className="absolute top-20 left-10 w-20 h-20 bg-purple-300/20 rounded-full blur-xl"></div>
@@ -218,15 +226,6 @@ const Library = () => {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
-          <Button
-            onClick={() => navigate('/')}
-            variant="ghost"
-            size="sm"
-            className="rounded-full p-2 hover:bg-white/20 bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
-          
           <div className="flex items-center gap-3">
             <div className="relative">
               <MascotOwl size={40} className="animate-float-gentle" />

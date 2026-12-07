@@ -17,6 +17,7 @@ import WorldMap from "./pages/WorldMap";
 import Encyclopedia from "./pages/Encyclopedia";
 import Drawing from "./pages/Drawing";
 import Puzzle from "./pages/Puzzle";
+import ARVRExperience from "./pages/ARVRExperience";
 import { useEffect, useState } from "react";
 
 const queryClient = new QueryClient();
@@ -48,6 +49,7 @@ const App = () => {
             <Route path="/encyclopedia" element={<Encyclopedia />} />
             <Route path="/drawing" element={<Drawing />} />
             <Route path="/puzzle" element={<Puzzle />} />
+            <Route path="/ar-vr-experience" element={<ARVRExperience />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

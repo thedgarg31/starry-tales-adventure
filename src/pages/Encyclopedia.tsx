@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { X } from 'lucide-react';
+import { X, ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const countries = [
   {
@@ -92,9 +93,18 @@ const countries = [
 
 const Encyclopedia = () => {
   const [selectedCountry, setSelectedCountry] = useState(null as typeof countries[0] | null);
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden bg-yellow-50">
+      {/* Back Arrow */}
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-10 bg-white/80 hover:bg-yellow-100 rounded-full p-2 shadow border border-yellow-200"
+        aria-label="Go Back"
+      >
+        <ArrowLeft className="w-6 h-6 text-yellow-600" />
+      </button>
       <h1 className="text-3xl font-bold text-gradient mb-4">Kids’ World Encyclopedia</h1>
       {/* Featured Educational Image */}
       <div className="mb-8 w-full flex justify-center">
